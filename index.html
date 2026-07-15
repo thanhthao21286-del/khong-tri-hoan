@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="/style.css">
+  </head>
+
+  <body>
+    <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTH-Focus Portal Demo</title>
+    <style>
+        /* BẢNG MÀU CHUẨN THEO ẢNH PORTAL UTH */
+        :root {
+            --uth-teal: #3a8080;        /* Màu xanh mỏ vịt đậm của Portal */
+            --uth-light-teal: #e1eff0;  /* Màu xanh nhạt của ô lịch / hover */
+            --uth-bg: #eef2f6;          /* Màu nền xám nhạt của trang Portal */
+            --uth-orange: #d97d3e;      /* Màu cam đất của chữ CN / thông báo */
+            --dark-gray: #2d3748;       /* Màu chữ chính */
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--uth-bg);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Giả lập khung màn hình Điện thoại */
+        .phone-container {
+            width: 375px;
+            height: 720px;
+            background: var(--uth-bg);
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border: 12px solid #1a202c;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Header của App UTH */
+        .app-header {
+            background-color: var(--white);
+            color: var(--uth-teal);
+            padding: 20px 15px 15px 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-bottom: 2px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .app-header span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: normal;
+            color: #718096;
+            margin-top: 3px;
+        }
+
+        /* Nội dung App */
+        .app-content {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: var(--uth-teal);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* TÍNH NĂNG 1: Class Mode */
+        .timer-display {
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-align: center;
+            color: var(--uth-teal);
+            margin: 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            background-color: var(--uth-teal);
+            color: var(--white);
+            border: none;
+            padding: 11px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background-color: var(--uth-orange);
+            margin-top: 8px;
+        }
+
+        /* Màn hình khóa khi kích hoạt Class Mode */
+        .lock-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(58, 128, 128, 0.98); /* Màu xanh mỏ vịt làm mờ nền */
+            color: var(--white);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 30px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .lock-screen input {
+            padding: 11px;
+            border-radius: 6px;
+            border: none;
+            width: 80%;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 1rem;
+            color: var(--dark-gray);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* TÍNH NĂNG 2: Bạn cùng tiến (Oz Bot) */
+        .chat-box {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 10px;
+            height: 105px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border: 1px dashed #cbd5e0;
+        }
+
+        .bot-msg {
+            background: var(--uth-light-teal);
+            color: var(--uth-teal);
+            padding: 8px 12px;
+            border-radius: 8px;
+            align-self: flex-start;
+            max-width: 90%;
+            border-left: 4px solid var(--uth-teal);
+            line-height: 1.4;
+        }
+
+        /* TÍNH NĂNG 3: Game hóa */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .stat-box {
+            background: var(--uth-light-teal);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .stat-num {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--uth-orange);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--uth-teal);
+            font-weight: 500;
+        }
+
+        .reward-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            padding: 10px 0;
+            border-bottom: 1px solid #edf2f7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        
+        <!-- HEADER APP UTH -->
+        <div class="app-header">
+            UTH-Focus Portal 🎯
+            <span>Phân hệ cày Deadline thông minh</span>
+        </div>
+
+        <!-- NỘI DUNG CHÍNH -->
+        <div class="app-content">
+
+            <!-- TÍNH NĂNG 3: THỐNG KÊ GAME HÓA -->
+            <div class="card">
+                <div class="card-title" style="color: var(--uth-orange);">🔥 Đổi Thưởng Điểm Rèn Luyện</div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-num" id="streak-val">3 Ngày</div>
+                        <div class="stat-label">Chuỗi Tập Trung</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="points-val">150 XP</div>
+                        <div class="stat-label">Tài Khoản Điểm</div>
+                    </div>
+                </div>
+                <div style="margin-top: 10px;">
+                    <div class="reward-item">
+                        <span>🎁 Đổi 0.5 Điểm rèn luyện</span>
+                        <button class="btn" style="width: auto; padding: 5px 10px; font-size: 0.75rem;" onclick="redeem(100)">Đổi (100XP)</button>
+                    </div>
+                    <div class="reward-item" style="border: none;">
+                        <span>🥤 Voucher Căng-tin UTH 10k</span>
+                        <button class="btn" style="width: auto; padding: 5px 10px; font-size: 0.75rem;" onclick="redeem(150)">Đổi (150XP)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TÍNH NĂNG 1: CLASS MODE -->
+            <div class="card">
+                <div class="card-title">⏱️ Class Mode (Chế độ tập trung)</div>
+                <p style="font-size: 0.8rem; margin: 0 0 10px 0; color: #718096; line-height: 1.4;">Khoá các app giải trí khi tới lịch học trên Portal.</p>
+                <div class="timer-display" id="timer">25:00</div>
+                <button class="btn" onclick="startFocus()">Vào Chế Độ Tập Trung</button>
+            </div>
+
+            <!-- TÍNH NĂNG 2: BẠN CÙNG TIẾN (PHÙ THỦY XỨ OZ) -->
+            <div class="card">
+                <div class="card-title">👥 Bạn Đồng Hành</div>
+                <div class="chat-box" id="chat-box">
+                    <div class="bot-msg">[Hệ thống]: Click "Vào Chế Độ Tập Trung" để bắt đầu giám sát chéo cùng nhóm cày deadline!</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MÀN HÌNH KHÓA TẬP TRUNG -->
+        <div class="lock-screen" id="lock-screen">
+            <h2 style="margin: 0 0 10px 0; color: var(--white); font-size: 1.5rem;">ĐANG TRONG GIỜ HỌC</h2>
+            <p style="font-size: 0.9rem; opacity: 0.9;">Hệ thống UTH-Focus đã chặn mọi ứng dụng gây xao nhãng.</p>
+            <div class="timer-display" id="lock-timer" style="color: var(--white); font-size: 3rem; margin: 20px 0;">25:00</div>
+            
+            <p style="font-size: 0.8rem; margin-top: 40px; opacity: 0.9;">Nhập mã QR giảng viên để xin mở khóa sớm:</p>
+            <input type="text" id="qr-input" placeholder="Nhập mã QR thầy/cô (Ví dụ: UTH999)" oninput="checkQR()">
+            <button class="btn btn-danger" style="width: 80%; margin-top: 15px;" onclick="failFocus()">Bỏ cuộc (Reset Streak về 0)</button>
+        </div>
+
+    </div>
+
+    <script>
+        let timerInterval;
+        let botInterval;
+        let secondsLeft = 1500;
+        let streak = 3;
+        let points = 150;
+        let isFocusing = false;
+
+        const systemMessages = [
+            "[Mentor Đạt]: Đang tập trung rất tốt, tiếp tục phát huy em nhé!",
+            "[Hệ thống]: Chúc mừng bạn đã đi qua 5 phút vàng đầu tiên!",
+            "[Cảnh báo]: Đừng bấm thoát ứng dụng nhé, streak của bạn sắp đạt mốc mới rồi!",
+            "[Mentor Đạt]: Gần xong bài rồi em ơi, cố lên sắp lấy được voucher 10k rồi!"
+        ];
+
+        function startFocus() {
+            isFocusing = true;
+            document.getElementById('lock-screen').style.display = 'flex';
+            
+            timerInterval = setInterval(() => {
+                secondsLeft--;
+                updateTimerDisplay();
+                if (secondsLeft <= 0) {
+                    completeFocus();
+                }
+            }, 1000);
+
+            let msgIndex = 0;
+            botInterval = setInterval(() => {
+                if (msgIndex < systemMessages.length) {
+                    addBotMessage(systemMessages[msgIndex]);
+                    msgIndex++;
+                }
+            }, 8000);
+        }
+
+        function updateTimerDisplay() {
+            let mins = Math.floor(secondsLeft / 60);
+            let secs = secondsLeft % 60;
+            let timeStr = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            document.getElementById('timer').innerText = timeStr;
+            document.getElementById('lock-timer').innerText = timeStr;
+        }
+
+        function checkQR() {
+            const inputVal = document.getElementById('qr-input').value;
+            if (inputVal.toUpperCase() === "UTH999") {
+                alert("Mã QR chính xác! Giảng viên xác nhận mở khóa.");
+                completeFocus();
+            }
+        }
+
+        function completeFocus() {
+            clearInterval(timerInterval);
+            clearInterval(botInterval);
+            isFocusing = false;
+            document.getElementById('lock-screen').style.display = 'none';
+            
+            streak += 1;
+            points += 50;
+            document.getElementById('streak-val').innerText = streak + " Ngày";
+            document.getElementById('points-val').innerText = points + " XP";
+            
+            alert("Tuyệt vời! Bạn nhận được +50 XP và tích lũy thêm 1 ngày Streak thành công!");
+            resetTimer();
+        }
+
+        function failFocus() {
+            if (confirm("Nếu bỏ cuộc, toàn bộ chuỗi Streak tập trung sẽ biến mất. Bạn vẫn muốn bỏ?")) {
+                clearInterval(timerInterval);
+                clearInterval(botInterval);
+                isFocusing = false;
+                document.getElementById('lock-screen').style.display = 'none';
+                
+                streak = 0;
+                document.getElementById('streak-val').innerText = "0 Ngày";
+                
+                addBotMessage("[Hệ thống]: Đã dừng phiên. Streak của bạn đã bị reset.");
+                resetTimer();
+            }
+        }
+
+        function resetTimer() {
+            secondsLeft = 1500;
+            updateTimerDisplay();
+            document.getElementById('qr-input').value = "";
+        }
+
+        function addBotMessage(text) {
+            const chatBox = document.getElementById('chat-box');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'bot-msg';
+            msgDiv.innerText = text;
+            chatBox.appendChild(msgDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function redeem(cost) {
+            if (points >= cost) {
+                points -= cost;
+                document.getElementById('points-val').innerText = points + " XP";
+                alert("Đổi thành công! Quà tặng đã được chuyển về email sinh viên UTH.");
+            } else {
+                alert("Không đủ XP để thực hiện giao dịch này.");
+            }
+        }
+    </script>
+</body>
+</html>
+    <script src="/script.js"></script>
+  </body>
+
+</html>
